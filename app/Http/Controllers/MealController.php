@@ -21,13 +21,15 @@ class MealController extends Controller
             'description' => 'required|string',
             'type' => 'required|in:veg,nonveg,egg',
             'image' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
+            'price' => 'required|numeric',
         ]);
 
         $meal = new Meal();
         $meal->title = $request->title;
         $meal->description = $request->description;
         $meal->type = $request->type;
-
+        
+        $meal->price = $request->price;
         if ($request->hasFile('image')) {
             $image = $request->file('image');
             $name = time() . '_' . uniqid() . '.' . $image->getClientOriginalExtension();
@@ -55,11 +57,13 @@ class MealController extends Controller
             'description' => 'required|string',
             'type' => 'required|in:veg,nonveg,egg',
             'image' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
+            'price' => 'required|numeric',
         ]);
 
         $meal->title = $request->title;
         $meal->description = $request->description;
         $meal->type = $request->type;
+        $meal->price = $request->price;
 
         if ($request->hasFile('image')) {
             $image = $request->file('image');

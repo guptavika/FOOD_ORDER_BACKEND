@@ -18,7 +18,7 @@ $app = new Laravel\Lumen\Application(dirname(__DIR__));
 
 $app->withFacades();
 $app->withEloquent();
-
+$app->register(Illuminate\Validation\ValidationServiceProvider::class);
 /*
 |--------------------------------------------------------------------------
 | Register Container Bindings

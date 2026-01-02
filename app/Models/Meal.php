@@ -10,6 +10,7 @@ class Meal extends Model
         'title',
         'description',
         'image',
-        'type'
+        'type',
+        'price'
     ];
 }

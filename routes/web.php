@@ -70,6 +70,10 @@ $router->group(['prefix' => 'meals'], function () use ($router) {
         $router->get('/', 'UserMealController@getFavorites');
     });
 
+
+   $router->post('/orders', 'OrderController@store');
+$router->get('/admin/orders', 'OrderController@index');
+
 /*
 |--------------------------------------------------------------------------
 | PUBLIC MEALS (OPTIONAL – FOR ALL USERS)
